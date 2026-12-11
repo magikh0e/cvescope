@@ -5,6 +5,12 @@ releases are on the [releases page](https://github.com/magikh0e/cvescope/release
 
 ## [Unreleased]
 
+### Fixed
+- "End of life soon" is only said when there's a newer release line to move to. A product's
+  newest line is always within 90 days of its end of life when the cycles are short (Chrome
+  ships every four weeks), so the current Chrome was flagged "reaches end of life in 26 days"
+  with nothing to upgrade to. Past end of life is still flagged whatever the product's cycle.
+
 ## [0.3.1] - 2026-11-18
 
 ### Added

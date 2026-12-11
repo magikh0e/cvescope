@@ -6,7 +6,8 @@ always about today.
 
 Distro and vendor builds are left out (Debian's git 2.47, Ubuntu's OpenSSL 3.0, a Proxmox
 kernel): the distro keeps patching its build after upstream stops, so upstream's date doesn't
-apply. Items whose version doesn't sit on a line endoflife.date lists aren't judged either.
+apply. Items whose version doesn't sit on a line endoflife.date lists aren't judged either, and
+"soon" is only said when a newer line exists to move to (see has_successor).
 """
 
 from __future__ import annotations
@@ -57,6 +58,24 @@ def state(line: dict, today: dt.date) -> tuple[str, dt.date | None] | None:
     return None
 
 
+def has_successor(lines: list[dict], line: dict) -> bool:
+    """Is there a newer supported line to move to?
+
+    "Soon" means nothing without one: a product's newest line is always within 90 days of its
+    end of life when the cycles are short (Chrome ships every four weeks), and there's nothing
+    to upgrade to until the next line is out. A newer line is one that isn't past end of life
+    and ends later than this one, or has no end date yet.
+    """
+    mine = _date(line.get("eol_from"))
+    for other in lines:
+        if other is line or other.get("is_eol"):
+            continue
+        d = _date(other.get("eol_from"))
+        if mine is not None and (d is None or d > mine):
+            return True
+    return False
+
+
 def describe(label: str, line: dict, st: str, when: dt.date | None, today: dt.date,
              eoes_label: str | None = None) -> str:
     name = f"{label} {line['line']}"
@@ -100,7 +119,7 @@ def for_items(con, items: list[dict], today: dt.date | None = None) -> dict[str,
             continue
         prod, ln = best
         st = state(ln, today)
-        if not st:
+        if not st or (st[0] == "soon" and not has_successor(lines[prod], ln)):
             continue
         m = meta.get(prod) or {"label": prod, "eoes_label": None, "link": f"{SOURCE}/{prod}"}
         out[it["id"]] = {"state": st[0], "date": st[1].isoformat() if st[1] else None, "product": m["label"],

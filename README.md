@@ -183,7 +183,9 @@ linked to the product's endoflife.date page, and in a report's **End of life** s
 
 Distro and vendor builds are left out (Debian's or Ubuntu's packages, a Proxmox kernel): the
 distro keeps patching its build after upstream stops, so upstream's date doesn't apply to it.
-Items whose version isn't on a line endoflife.date lists aren't judged.
+Items whose version isn't on a line endoflife.date lists aren't judged, and "soon" is only said
+when a newer line exists to move to: a product's newest line is always close to its end of life
+when the cycles are short (Chrome ships every four weeks).
 
 Reaching end of life is also a change: when an item enters the 90-day window and again when it
 passes the date, **Changes** lists it ("OPNsense: OPNsense 26.1 reaches end of life on
