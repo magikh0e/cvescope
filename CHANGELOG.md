@@ -5,6 +5,8 @@ releases are on the [releases page](https://github.com/magikh0e/cvescope/release
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-10
+
 ### Fixed
 - "End of life soon" is only said when there's a newer release line to move to. A product's
   newest line is always within 90 days of its end of life when the cycles are short (Chrome
@@ -287,7 +289,8 @@ First release.
 - Act now / watch / info tiers, change events, and ntfy, Home Assistant and webhook alerts.
 - A local web page (127.0.0.1, Host header checked) and a CLI.
 
-[Unreleased]: https://github.com/magikh0e/cvescope/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/magikh0e/cvescope/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/magikh0e/cvescope/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/magikh0e/cvescope/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/magikh0e/cvescope/compare/v0.2.9...v0.3.0
 [0.2.9]: https://github.com/magikh0e/cvescope/compare/v0.2.8...v0.2.9
